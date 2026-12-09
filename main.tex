@@ -11,6 +11,10 @@
 \newunicodechar{́}{\'{}}
 \usepackage[margin=2.5cm]{geometry}
 \usepackage{graphicx}
+\usepackage{xcolor}
+% Open points and comments carried over from the Google Doc show in red.
+% To hide them all for a clean PDF: \renewcommand{\note}[1]{}
+\newcommand{\note}[1]{\textcolor{red}{[#1]}}
 \usepackage{float}
 \usepackage[labelfont=bf,labelsep=period,font=small]{caption}
 \usepackage{enumitem}
@@ -30,19 +34,22 @@
 
 \title{Measuring drug regulation as a spectrum: Dutch support for nine models of drug regulation}
 \author{}
-\date{}
+\date{Draft, \today}
 
 \begin{document}
 \maketitle
 \vspace{-3em}
 
 % ---------------------------------------------------------------------------
+
 \section{Abstract}
 
 \textbf{Rationale} Across the globe, drug regulation is being reconsidered. This includes traditionally legal and illegal substances. The Netherlands is no exception. Examples include a national experiment regulating cannabis, tobacco sales being limited to specialty stores and a state commission favourable towards MDMA assisted therapy. These changes are mirrored by changes in public attitudes towards drug regulation.  \newline
 \textbf{State of literature} Most notably, global support for the regulation of cannabis has risen markedly, while support for the commercial regulation of tobacco (and alcohol?) has declined. In the Netherlands too, public support for fully regulating cannabis has risen to approximately 80\%. For most illicit drugs however the picture is less clear. One good source is the 2014 youth Eurobarometer. It found that across EU member states support for regulating mdma hovered between 1\% and 15\% of Europeans aged 18 to 32. \newline
 \textbf{Literature gap} However, the existing literature comes with notable limitations. First, existing measures frame support for drug regulation in binary or ternary terms: prohibition, regulation or unrestricted access. Second, existing samples are not representative of adult national populations. Third, scientific samples are all over a decade old. Fourth, there is limited work modelling attitudes towards drug regulation, in part because it's usually elicited in binary or ternary terms. \newline
 \textbf{Our contribution} The present study asks Dutch adults (n=1239) to choose between nine forms of regulated supply for nine different drugs, in decreasing order of restrictiveness: full prohibition, research only, treatment only, on prescription only, sale at speciality store without or with profit, licensed sale by third parties without or with advertisements, and unrestricted access. Further variables collected and an exploratory network analysis modelling support for drug regulation were based on the Causal Attitude Network (CAN) model.  \newline
+\note{Abstract not yet updated to the new introduction. Check: Flash Eurobarometer 401 sampled ages 15--24, not 18--32; the ``approximately 80\%'' for cannabis has no source yet; ``nine forms'' vs.\ the Methods.}
+
 \textbf{Results}
 
 
@@ -53,21 +60,90 @@
 
 
 % ---------------------------------------------------------------------------
+% ---------------------------------------------------------------------------
 \section{Introduction}
+% Introduction from the Google Doc "IJDP_attitude_paper" (version of 9 Dec 2026).
 
-\textbf{Shifting regulation worldwide and in the Netherlands} Regulatory models which were unthinkable decades ago are now in place: commercial legalization of cannabis in many US states and a ban on tobacco sales to anybody born after 2008 in the UK \parencite{tobaccovapesact2026}.
+One of the questions that governments face today concerns drug regulation: what rules should the
+government apply to each drug? The debate over drug legalisation quickly becomes a matter of ``for'' or ``against'' \note{cite examples}. In practice, we see a range of regulatory options
+\parencite{maccoun2001, ligthart2026vijftig}. In the Netherlands, alcohol can be sold and consumed at a bar. Tobacco and vapes have recently become available only at specialty stores. Cannabis is sold only in coffee shops, and truffles and other psychedelics only in smart shops. Heroin is dispensed under medical supervision \parencite{busz2024reframing}. Little is known about the Dutch public's preferences regarding these policy options, how these preferences relate to demographics and to attitudes towards drugs and drug-related crime.
 
-\textbf{Shifting attitudes towards regulation worldwide and in the Netherlands} Attitudes towards the regulation of psychoactive substances seem to be changing in the West \parencite{felson2019,gallup2023}. 
+Existing measures offer little insight into public preferences across these regulatory options.
+First, the level of granularity on which policy preferences are measured: existing measures focus
+either on specific policy measures, such as alcohol taxation, or on broad, system-level changes, such as drug legalization \parencite[e.g., the LISS panel:][]{vandersar2011,palali2017}. 
 
-\textbf{No proper attitude research trying to understsand this shift} As described above, the public is usually consulted in impoverished terms. And government communication is sometimes counterproductive \parencite[e.g., messaging that presents drug use as normalised may increase use,][]{vanwingerde2023}. How we discuss drug regulation matters: in an Irish citizens' assembly 85\% rejected the status quo, 58.6\% chose a hybrid of different approaches for different drugs, and no universal option drew more than 18.4\% \parencite{citizensassembly2024}.
+Second, drugs are seldom asked about in unison; legal and illegal drugs are often split \parencite[A counter is][but still lumps illegal drugs together]{lund2016}
+\textcite{hamrak2026} is an interesting recent exception.
 
-To date no instrument measures the full structure of beliefs, feelings and behaviour underlying drug regulation preferences \parencite[but see][]{greer2019,wilkins2022,hamrak2026}. Similarly, to date no instrument has been developed that measures drug policy preferences as an ordered set of regulatory models per substance. Combining the two yields support for nine regulatory models across nine substances together with the attitude dynamics behind them, usable for instance in public health campaigns.
+\footnote{Existing research which comes closest to a mid-level measure about multiple drugs are the Eurobarometer \parencite{palladino2018} and the recent European Drug Survey \parencite{euda2026}, which ask whether several drugs should be banned, regulated or available without restrictions. See the Discussion for a full comparison between our and their findings.}
 
-\textbf{The scale} Drug regulation is inherently multidimensional. For example, more prohibitive policies go hand in hand with more punitive measures (cite?). Nonetheless, we've tried to formulate a unidimensional, and, crucially, a strictly ordinal, scale. Following table ... in \citet{maccoun2001}, we define the main dimension of drug regulation as the policy's 'restrictiveness'. This led to the nine options shown in figure \ref{fig:policy_scale}.
+Third, existing research explaining policy preferences has taken a largely descriptive approach,
+focusing on demographics such as age, education and personal substance use \parencite{palali2017cannabis}. There is little research on attitudes towards drugs and drug-related crime \parencite[though see]{zuljevic2022} and to our knowledge no
+research linking these attitudes to preference for drug regulation.%
+\note{Revise: attitudes have been linked to cannabis legalisation, harm reduction and punitive policy
+(moral foundations, stigma, outrage, harm beliefs); the gap is graded supply models across substances,
+with beliefs, emotions and behaviours measured jointly. See project doc
+attitudes-and-cross-drug-covariation-literature.md.}
+As a result, we know little about (a) which of the regulatory options outlined above the public
+prefers, (b) how this hangs together for different drugs, and (c) \emph{why} people hold the
+regulatory preferences they do.
 
-Four other dimensions formed the basis of the attitude beliefs: crime, addiction, the consequences of allowing the sale of drugs, and how drugs fit into society. Belief items were also 
+\textcite{lund2016} found that policy preference is largely driven by the type of policy measure,
+regardless of type of drug. \note{Discuss findings on correlation between different drugs in
+\textcite{lund2016} and \textcite{hamrak2026} here.} For example, the massive increase in support for
+cannabis regulation in the US is still not well understood \note{commentary citation would be good
+here}. Some examples of quantitative research include finding support for cohort changes and media
+framing explaining changes in support \parencite{felson2019,denham2019}.
 
-For developing our attitude items, we draw on \cite{saris2004}'s typology of basic concepts-by-intuition, which links the concepts measured in surveys to the linguistic structure of the assertions used to measure them. Evaluations such as "The war on drugs is a failure" have been found to be good predictors of policy stance \parencite{bergquist2022}. However, this may simply reflect their conceptual proximity to the outcome \parencite{vysevkova2026}. Another complicating factor is that people may support a certain causal belief not because they actually believe this but rather as a way to support a norm. For example, support for the effectiveness of punitive measures seems to be driven more by the belief that something must be done, than actually believing that crime will then decrease (cite) \parencite{ajzen1977}.
+This is important because attitudes are likely to change. A lack of understanding why or even whether
+attitudes are changed can leave policymakers in the dark. The regulation of cannabis in the US, for
+example, was instigated through ballot measures asking about `cannabis legalisation'. These US states
+subsequently legalised cannabis, but the public was never asked \emph{how} they wanted cannabis
+regulated (it was a yes or no question). These US states subsequently quickly transitioned from full
+prohibition to full commercialisation. In Europe there has always been more of a tradition of steady
+deliberation and bottom-up experiments in drug policy \note{bottom-up report Blickman or Decorte}. But
+the point stands: drug regulation requires steady deliberation and incremental steps
+\parencite{maccoun2001}.
+
+In this study, we asked a weighted sample of Dutch adults ($n = 1{,}239$) to place nine legal and
+illegal substances on a single graded scale of regulatory models, ranging from full prohibition
+through medical and non-profit supply to commercial sale with advertising. Alongside this, we measured
+beliefs, emotions and behaviours towards drugs, derived from the Causal Attitude Network model, to
+examine how preferences covary across substances and which attitudes are associated with them.
+
+% ---------------------------------------------------------------------------
+% Previous introduction text (LaTeX version of Nov 2026), kept for reuse.
+% Most of "The scale" and the Saris paragraph now live in methods_draft.tex.
+%
+% \textbf{Shifting regulation worldwide and in the Netherlands} Regulatory models which were unthinkable decades ago are now in place: commercial legalization of cannabis in many US states and a ban on tobacco sales to anybody born after 2008 in the UK \parencite{tobaccovapesact2026}.
+%
+% \textbf{Shifting attitudes towards regulation worldwide and in the Netherlands} Attitudes towards the regulation of psychoactive substances seem to be changing in the West \parencite{felson2019,gallup2023}. 
+%
+% \textbf{No proper attitude research trying to understsand this shift} As described above, the public is usually consulted in impoverished terms. And government communication is sometimes counterproductive \parencite[e.g., messaging that presents drug use as normalised may increase use,][]{vanwingerde2023}. How we discuss drug regulation matters: in an Irish citizens' assembly 85\% rejected the status quo, 58.6\% chose a hybrid of different approaches for different drugs, and no universal option drew more than 18.4\% \parencite{citizensassembly2024}.
+%
+% To date no instrument measures the full structure of beliefs, feelings and behaviour underlying drug regulation preferences \parencite[but see][]{greer2019,wilkins2022,hamrak2026}. Similarly, to date no instrument has been developed that measures drug policy preferences as an ordered set of regulatory models per substance. Combining the two yields support for nine regulatory models across nine substances together with the attitude dynamics behind them, usable for instance in public health campaigns.
+%
+% \textbf{The scale} Drug regulation is inherently multidimensional. For example, more prohibitive policies go hand in hand with more punitive measures (cite?). Nonetheless, we've tried to formulate a unidimensional, and, crucially, a strictly ordinal, scale. Following table ... in \citet{maccoun2001}, we define the main dimension of drug regulation as the policy's 'restrictiveness'. This led to the nine options shown in figure \ref{fig:policy_scale}.
+%
+% Four other dimensions formed the basis of the attitude beliefs: crime, addiction, the consequences of allowing the sale of drugs, and how drugs fit into society. Belief items were also 
+%
+% For developing our attitude items, we draw on \cite{saris2004}'s typology of basic concepts-by-intuition, which links the concepts measured in surveys to the linguistic structure of the assertions used to measure them. Evaluations such as "The war on drugs is a failure" have been found to be good predictors of policy stance \parencite{bergquist2022}. However, this may simply reflect their conceptual proximity to the outcome \parencite{vysevkova2026}. Another complicating factor is that people may support a certain causal belief not because they actually believe this but rather as a way to support a norm. For example, support for the effectiveness of punitive measures seems to be driven more by the belief that something must be done, than actually believing that crime will then decrease (cite) \parencite{ajzen1977}.
+%
+%
+%
+
+% ---------------------------------------------------------------------------
+\section{Background}
+
+Attitudes can be viewed as psychological attitudinal networks consisting of attitudinal
+elements---affect, cognition, and behaviour---with causal interactions explicable through a network
+topology. This approach has been outlined in the Causal Attitude Network (CAN) model
+\parencite{dalege2016,dalege2018}. By developing surveys with this model in mind and fitting data to
+it, new insights into attitudinal dynamics can be obtained.
+
+
+% ---------------------------------------------------------------------------
+\section{Methods}
 
 \begin{figure}[H]
   \centering
@@ -76,16 +152,19 @@ For developing our attitude items, we draw on \cite{saris2004}'s typology of bas
   \label{fig:policy_scale}
 \end{figure}
 
-
-\section{Methods}
-
 \input{methods_draft.tex}
 
 \subsection{Research questions}
 
-\textbf{RQ1.} Where does the Dutch public stand on the regulation spectrum, per substance, and what do those positions rest on? Respondents place nine substances on a nine-point scale of described regulatory models (Figure~\ref{fig:policy_scale}). We describe the distribution per substance and explain it using the attitude items. The result is a map of the debate: which regulatory models are supported, and which beliefs, feelings and behaviours mark out the competing positions.
+\textbf{RQ1.} Where does the Dutch public stand on the regulation spectrum, per substance, and what do
+those positions rest on? Respondents place nine substances on a nine-point scale of described
+regulatory models (Figure~\ref{fig:policy_scale}). We describe the distribution per substance and
+explain it using the attitude items. The result is a map of the debate: which regulatory models are
+supported, and which beliefs, feelings and behaviours mark out the competing positions.
 
 \section{Results}
+
+\subsection{Distribution of preferences}
 
 \textbf{describe figure 2}
 \ref{fig:policy_preferences}
@@ -116,6 +195,18 @@ The ellipses in Figure~\ref{fig:party_map}a are drawn at a fifth of a standard d
 
 % Indeed, in our pilots, \textit{Het is verstandig om heroïne te geven aan mensen die eraan verslaafd zijn} was found to be the strongest predictor of support for legalization of hard drugs. But was removed in favour of assertions expressing support for specific interventions or consequence beliefs: \textit{Als een achtienjarige die ik goed ken XTC wil nemen, zou ik zeggen: laat de pil eerst testen.} and \textit{Als de verkoop van drugs wordt toegestaan, komen mensen met een drugsprobleem makkelijker bij de juiste hulp terecht.} \parencite{ajzen1977}.
 
+\subsection{Analysis 1: cumulative probit models}
+
+\note{Table with demographics as rows and eight drugs as columns. Problem: the table will be huge;
+repeat demographics each time? Models: separately (model 1), together (model 2), with own use
+(model 3). Plot: a statistical overview such as $R^2$ per model, or a more substantive plot, e.g.\ one
+demographic plot?}
+
+\subsection{Analysis 2: MIMIC}
+
+\note{TBD}
+
+
 \section{Conclusion}
 
 \textbf{interpretation demographics} One way to think about the demographic divide in the data is as a universalism-particularism divide \parencite{damhuis2024cleavage}: "Liberal – in our parlance: universalist – attitudes have been characterized as marked by moral concerns for the well-being of others (Miles and Vaisey 2015), the critical non-reification of the status quo of cultural practices (Elchardus and Spruyt 2009) and permissiveness (see also  Figure 1. Three elements of a cleavage: social structure, group identifications and shared moral outlooks, and their reinforcement by parties’ differing ideological supply (our elaboration, based on Bartolini and Mair 1990; Lipset and Rokkan 1967; Bornschier 2010). Broćić and Miles 2021). [...] Zollinger reconstructs that far right voters’ self-descriptions typically center on ‘the dignity of a simple, honest life built around selfreliance on hard work and common sense, whereas new left voters highlight their self-perceived openness, tolerance, dynamism, and unorthodox lifestyle’ (ibid., 19)" 
@@ -143,6 +234,17 @@ Previous measurements of preference for drug regulation have found far higher su
     \item Drug regulation requires steady deliberation and incremental steps \parencite{maccoun2001}.
 \end{enumerate}
 
+
+\textbf{Reflections on findings}
+\begin{enumerate}
+    \item Why are our findings different from those of the EUDA \parencite{euda2026}? We suspect
+    because the EUDA only gave respondents three levels, leading to higher unrestricted access and
+    higher \emph{don't know}; note that `ban' has similar support. European samples using our scale
+    should be collected. \note{Figure out/fig\_euda\_comparison.tex is ready to \textbackslash input here.}
+    \item Why do emotions predict regulation preference so well? Is it because they are semantically
+    similar to the dependent variables, i.e.\ they measure the same thing? Or because emotions really
+    are a vital part of people's drug regulation attitudes? Future work \ldots
+\end{enumerate}
 
 \subsection{Limitations and Future Directions}
 

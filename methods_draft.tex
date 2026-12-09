@@ -35,6 +35,14 @@ analysis depenalisation differs from prohibition in the severity of sanctions, n
 restrictiveness of access, and so lies on a second dimension. Sanctions for personal possession are
 measured instead by a belief item (Table~\ref{tab:measures}).
 
+The number of different types of drugs is practically countless. Alcohol alone comes in many forms,
+such as beer, wine and spirits (but also fortified wines such as port, or absinthe), and for each form
+slightly different rules may apply: beer and wine may be sold in supermarkets, but spirits only in
+liquor stores, and beer is subject to a different excise regime than wine. Alcohol can therefore be
+viewed as a single drug or as a collective term for many drugs, and the same applies to other
+substances. With the categories below we aim to capture the most important dimensions of the debate
+on drug regulation.
+
 Respondents rated nine substances: alcohol, tobacco and vapes, cannabis, psychedelics (such as
 mushrooms and LSD), MDMA, cocaine/crack, speed (amphetamine), heroin and strong painkillers. For each
 substance the nine options were shown as nine ordered buttons, with a separate \emph{no opinion}
@@ -120,7 +128,9 @@ margin of error of $\pm$\marginError\ percentage points.
 
 The questionnaire was administered in Dutch, in this order: policy preference, beliefs, behaviour,
 own use, emotions, involvement (Table~\ref{tab:measures}). Background variables (age, sex, education,
-region, urbanisation and vote recall) came from the panel profile. Belief and behaviour items were
+region, urbanisation and vote recall) came from the panel profile. In this paper we use age in four
+groups (18--34, 35--49, 50--64, 65+), education in three (vocational, secondary, theoretical),
+urbanisation in three (non-urban to moderately urban, highly urban, very highly urban) and sex in two. Belief and behaviour items were
 answered on seven-point agreement scales (\emph{strongly disagree} to \emph{strongly agree}); belief
 items had a \emph{no opinion} option. Items on which agreement favours prohibition were
 reverse-scored, so that high scores indicate a more liberal position. \emph{No opinion} was chosen
@@ -157,6 +167,10 @@ Involvement & -- & 5 & slider 0--100 & How a party deals with drugs and drug cri
 \end{table}
 
 % ---------------------------------------------------------------------------
+\note{Google Doc lists beliefs 16, behaviours 7 (own use 4 + policy-related 3) and
+eight substances; this draft and Table~\ref{tab:measures} have 18 beliefs, 3 behaviours, own use 4 and nine
+substances. Reconcile.}
+
 \subsection{Statistical analysis}
 
 All analyses were done in R \rVersion\ \parencite{rcore}, using the \texttt{survey} package
@@ -171,5 +185,29 @@ position on the illicit and on the legal substances. That summary treats the nin
 spaced.
 
 \textbf{Explaining preferences.} Each substance's policy preference is regressed on the attitude
-items, using the survey weights and design-based standard errors. [TODO: linear or ordinal model;
-covariates.] We report the variance explained per block and per substance.
+items, using the survey weights and design-based standard errors. We report the variance explained per block and per substance.
+
+\textbf{Analysis 1: cumulative probit models.} We were interested in the pairwise relationships
+between our demographic measures and respective attitude blocks, with preferred drug policy. We
+therefore opted for preferred drug policy as our dependent variable in six different types of
+regression models. The first three were nested models: (1) demographics one by one, (2) demographics
+together, and (3) demographics together including personal drug use. The next three models were
+separate, with each model corresponding to one of the attitude blocks: (4) beliefs, (5) behaviours,
+and (6) emotions. Since we measured preferred drug policy for eight types of drugs (dropping
+painkillers, as these were mostly an attention check), this gave a total of 48 models. For each model
+the coefficients and the $R^2$ will be reported.
+
+Given the ordinal nature of our dependent variable, we opted for cumulative probit regression.
+Ordinal regression models, like probit regression, assume an underlying continuous normal latent
+variable.\note{Comment: see B\"urkner \& Vuorre (2019), Ordinal regression models in psychology}
+The cumulative probability function of this latent variable then corresponds to the cumulative
+probabilities of the ordinal response values. However, the assumption of a single continuous
+underlying variable may not be appropriate. To this end, two assumptions were tested:
+category-specific effects and unequal variances. Category-specific effects imply that instead of
+estimating a single underlying variable, the size of each ordinal step is estimated separately.
+Unequal variances imply that different levels of the predictor variables have their own variance
+estimate (rather than following a standard normal). The category-specific effects and unequal
+variances assumptions were tested by plotting \note{unfinished in the Google Doc: ``plotting the
+using parallel lines''}.
+
+\textbf{Analysis 2: Multiple Indicators Multiple Causes (MIMIC) model.} \note{TBD}
